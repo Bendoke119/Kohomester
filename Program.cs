@@ -11,7 +11,7 @@ class Ercek
 class Program
 {
  
-    static int Mintak(Ercek[] tomb)
+    static int Mintak(Ercek[] tomb) //alapbol megadott ercek letrehozasa
     {
         Ercek a = new Ercek();
         a.Nev = "Vasérc";
@@ -34,8 +34,9 @@ class Program
         return 3;
     }
 
+      
 
-    static void Nevek(Ercek[] tomb, int db)
+    static void Nevek(Ercek[] tomb, int db) //ercek felsorolasa
     {
         for (int i = 0; i < db; i++)
         {
@@ -43,7 +44,8 @@ class Program
         }
     }
 
-    static int Keres(Ercek[] tomb, int db, string nev)
+
+    static int Keres(Ercek[] tomb, int db, string nev) // ercek keresese
     {
         for (int i = 0; i < db; i++)
         {
@@ -56,7 +58,7 @@ class Program
         return -1;
     }
 
-    static int SzamotKer(string kerdes, int min, int max)
+    static int SzamotKer(string kerdes, int min, int max) //szamok bekerese
     {
         int szam = 0;
         bool jo = false;
@@ -87,7 +89,7 @@ class Program
     }
 
 
-    static int SzenIgeny(Ercek valasztott, int darab)
+    static int SzenIgeny(Ercek valasztott, int darab) //szukseges szen kiszamitas
     {
         double ido = darab * valasztott.DarabIdo;
 
@@ -97,7 +99,7 @@ class Program
     }
 
  
-    static int Felvesz(Ercek[] tomb, int db)
+    static int Felvesz(Ercek[] tomb, int db) // erc felvetel
     {
         if (db >= 10)
         {
@@ -122,7 +124,7 @@ class Program
             }
         }
 
-        Ercek uj = new Ercek();
+        Ercek uj = new Ercek(); 
 
         uj.Nev = nev.Trim();
 
@@ -140,7 +142,7 @@ class Program
     }
 
    
-    static void Main()
+    static void Main() //fo program
     {
         Ercek[] tomb = new Ercek[10];
 
@@ -162,7 +164,7 @@ class Program
             Console.Write("Választás: ");
             valasztas = Console.ReadLine();
 
-            switch (valasztas)
+            switch (valasztas) //sajatvalasztas
             {
              
                 case "1":
@@ -195,7 +197,7 @@ class Program
                     break;
 
           
-                case "2":
+                case "2": //random valasztas
 
                     int hely2 = veletlen.Next(db);
 
@@ -211,21 +213,21 @@ class Program
                     break;
 
 
-                case "3":
+                case "3": // uj erc csinalas
 
                     db = Felvesz(tomb, db);
 
                     break;
 
         
-                case "0":
+                case "0": //kilepes
 
                     Console.WriteLine("Viszlát!");
 
                     break;
 
               
-                default:
+                default: //nem jo szam
 
                     Console.WriteLine("Csak 0, 1, 2 vagy 3 választható!");
 
